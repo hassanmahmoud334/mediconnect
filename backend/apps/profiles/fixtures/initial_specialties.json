@@ -1,0 +1,5 @@
+[
+  {"model":"profiles.specialty","pk":1,"fields":{"name":"General Practitioner"}},
+  {"model":"profiles.specialty","pk":2,"fields":{"name":"Cardiologist"}},
+  {"model":"profiles.specialty","pk":3,"fields":{"name":"Dermatologist"}}
+]
