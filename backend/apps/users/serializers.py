@@ -11,4 +11,6 @@ class RegisterSerializer(serializers.ModelSerializer):
         fields = ['username','email','password','role','first_name','last_name']
     def create(self,validated):
         user = CustomUser(username=validated['username'], email=validated.get('email',''), role=validated.get('role','patient'), first_name=validated.get('first_name',''), last_name=validated.get('last_name',''))
-        user.set_password(validated['password']); user.save(); return user
+        user.set_password(validated['password'])
+        user.save()
+        return user

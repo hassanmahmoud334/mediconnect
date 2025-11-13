@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const LoginPage: React.FC = () => {
-    const [email, setEmail] = useState('');
+    const [identifier, setIdentifier] = useState(''); // username (or email if supported)
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -19,8 +19,7 @@ const LoginPage: React.FC = () => {
         setError(null);
         setIsLoading(true);
         try {
-            await login(email, password);
-            // The login function now handles navigation
+            await login(identifier, password); // using username
         } catch (err: any) {
             setError(err.message || 'Failed to log in. Please try again.');
         } finally {
@@ -42,7 +41,7 @@ const LoginPage: React.FC = () => {
                         </Link>
                     </p>
                 </div>
-                 {registrationSuccess && (
+                {registrationSuccess && (
                     <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg relative text-center" role="alert">
                         <strong className="font-bold">Registration successful!</strong>
                         <span className="block sm:inline"> Please sign in to continue.</span>
@@ -51,21 +50,21 @@ const LoginPage: React.FC = () => {
                 <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
                     <div className="rounded-md shadow-sm -space-y-px">
                         <div>
-                            <label htmlFor="email-address" className="sr-only">Email address</label>
+                            <label htmlFor="identifier" className="sr-only">Username</label>
                             <input
-                                id="email-address"
-                                name="email"
-                                type="email"
-                                autoComplete="email"
+                                id="identifier"
+                                name="identifier"
+                                type="text"
+                                autoComplete="username"
                                 required
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                value={identifier}
+                                onChange={(e) => setIdentifier(e.target.value)}
                                 className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
-                                placeholder="Email address"
+                                placeholder="Username"
                             />
                         </div>
                         <div>
-                            <label htmlFor="password sr-only">Password</label>
+                            <label htmlFor="password" className="sr-only">Password</label>
                             <input
                                 id="password"
                                 name="password"
@@ -79,7 +78,7 @@ const LoginPage: React.FC = () => {
                             />
                         </div>
                     </div>
-                    
+
                     {error && <p className="text-sm text-red-600 text-center">{error}</p>}
 
                     <div>

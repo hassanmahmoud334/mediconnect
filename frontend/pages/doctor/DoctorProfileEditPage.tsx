@@ -19,25 +19,26 @@ const DoctorProfileEditPage: React.FC = () => {
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
     useEffect(() => {
-        const fetchData = async () => {
-            setIsLoading(true);
-            setError(null);
-            try {
-                const [profileData, specialtiesData] = await Promise.all([
-                    doctorService.getMyProfile(),
-                    doctorService.getSpecialties(),
-                ]);
-                setBio(profileData.bio);
-                setSpecialtyId(profileData.specialty?.id || '');
-                setSpecialties(specialtiesData);
-            } catch (err) {
-                setError("Failed to load profile data. Please try again later.");
-            } finally {
-                setIsLoading(false);
-            }
-        };
-        fetchData();
+    const fetchData = async () => {
+        setIsLoading(true);
+        setError(null);
+        try {
+        const [profileData, specialtiesData] = await Promise.all([
+            doctorService.getMyProfile(),
+            doctorService.getSpecialties(),
+        ]);
+        setBio(profileData.bio);
+        setSpecialtyId(profileData.specialty?.id || '');
+        setSpecialties(specialtiesData);
+        } catch (err) {
+        setError("Failed to load profile data. Please try again later.");
+        } finally {
+        setIsLoading(false);
+        }
+    };
+    fetchData();
     }, []);
+
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();

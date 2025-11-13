@@ -49,7 +49,7 @@ const DoctorProfilePage: React.FC = () => {
 
             try {
                 setIsLoading(true);
-                const fetchedDoctor = await doctorService.getDoctorById(parseInt(id, 10));
+                const fetchedDoctor = await doctorService.getDoctorDetail(parseInt(id, 10));
                 if (fetchedDoctor) {
                     setDoctor(fetchedDoctor);
                 } else {

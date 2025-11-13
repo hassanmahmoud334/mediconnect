@@ -1,35 +1,21 @@
-import api from './api';
-import { User, RegisterPayload } from '../types';
-
-interface LoginResponse {
-  access: string;
-  refresh: string;
-}
-
-interface TokenResponse {
-  access: string;
-  refresh: string;
-}
+import api from "./api";
 
 export const authService = {
-  login: async (email: string, password: string): Promise<LoginResponse> => {
-    try {
-      const response = await api.post<TokenResponse>('/auth/token/', { email, password });
-      return response.data;
-    } catch (error: any) {
-      throw new Error(error.response?.data?.detail || 'Login failed');
-    }
+  login: async (username: string, password: string) => {
+    // Send username instead of email
+    const { data } = await api.post("/auth/token/", { username, password });
+    const access = data.access;
+    const refresh = data.refresh;
+
+    // Fetch user details
+    const userRes = await api.get("/users/me/", {
+      headers: { Authorization: `Bearer ${access}` },
+    });
+
+    return { access, refresh, user: userRes.data };
   },
 
-  register: async (userData: RegisterPayload): Promise<User> => {
-    try {
-      const response = await api.post<User>('/users/register/', userData);
-      return response.data;
-    } catch (error: any) {
-      if (error.response?.data?.email) {
-        throw new Error(error.response.data.email[0]);
-      }
-      throw new Error(error.response?.data?.detail || 'Registration failed');
-    }
+  register: async (userData: any) => {
+    await api.post("/users/register/", userData);
   },
 };

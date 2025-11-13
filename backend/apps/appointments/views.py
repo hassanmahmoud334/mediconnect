@@ -28,3 +28,16 @@ class MyAppointmentsList(generics.ListAPIView):
         if role == 'doctor':
             return Appointment.objects.filter(doctor=user)
         return Appointment.objects.filter(patient=user)
+
+class UpdateAppointmentStatusView(generics.UpdateAPIView):
+    queryset = Appointment.objects.all()
+    serializer_class = AppointmentSerializer
+    permission_classes = [IsAuthenticated]
+    def patch(self, request, *args, **kwargs):
+        appointment = self.get_object()
+        status_value = request.data.get('status')
+        if status_value not in dict(Appointment.STATUS_CHOICES).keys():
+            return Response({'detail':'Invalid status'}, status=status.HTTP_400_BAD_REQUEST)
+        appointment.status = status_value
+        appointment.save()
+        return Response(AppointmentSerializer(appointment).data)

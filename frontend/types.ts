@@ -24,7 +24,7 @@ export interface Doctor {
   bio: string;
   contact: string;
   profileImageUrl: string;
-  availability: Availability[];
+  availability?: Availability[];
   rating: number; // Mock data
   reviewCount: number; // Mock data
   reviews?: Review[]; // Mock data
