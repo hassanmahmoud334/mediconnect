@@ -5,12 +5,12 @@ import { Availability } from '../../types';
 interface ScheduleState {
   [key: string]: {
     isActive: boolean;
-    startTime: string;
-    endTime: string;
+    start_time: string;
+    end_time: string;
   };
 }
 
-const weekDays: Availability['dayOfWeek'][] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const weekDays: Availability['day'][] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 const generateTimeOptions = (interval: number = 30): string[] => {
     const times: string[] = [];
@@ -57,11 +57,11 @@ const DoctorSchedulePage: React.FC = () => {
                 const profile = await doctorService.getMyProfile();
                 const initialSchedule: ScheduleState = {};
                 weekDays.forEach(day => {
-                    const existing = profile.availability.find(a => a.dayOfWeek === day);
+                    const existing = profile.availability.find(a => a.day === day);
                     initialSchedule[day] = {
                         isActive: !!existing,
-                        startTime: existing ? existing.startTime.substring(0, 5) : '09:00',
-                        endTime: existing ? existing.endTime.substring(0, 5) : '17:00',
+                        start_time: existing ? existing.start_time.substring(0, 5) : '09:00',
+                        end_time: existing ? existing.end_time.substring(0, 5) : '17:00',
                     };
                 });
                 setSchedule(initialSchedule);
@@ -81,7 +81,7 @@ const DoctorSchedulePage: React.FC = () => {
         }));
     };
 
-    const handleTimeChange = (day: string, type: 'startTime' | 'endTime', value: string) => {
+    const handleTimeChange = (day: string, type: 'start_time' | 'end_time', value: string) => {
         setSchedule(prev => ({
             ...prev,
             [day]: { ...prev[day], [type]: value }
@@ -97,14 +97,14 @@ const DoctorSchedulePage: React.FC = () => {
         const payload: Availability[] = weekDays
             .filter(day => schedule[day]?.isActive)
             .map(day => ({
-                dayOfWeek: day,
-                startTime: `${schedule[day].startTime}:00`,
-                endTime: `${schedule[day].endTime}:00`,
+                day: day,
+                start_time: `${schedule[day].start_time}:00`,
+                end_time: `${schedule[day].end_time}:00`,
             }));
 
         for (const slot of payload) {
-            if (slot.startTime >= slot.endTime) {
-                setError(`For ${slot.dayOfWeek}, the end time must be after the start time.`);
+            if (slot.start_time >= slot.end_time) {
+                setError(`For ${slot.day}, the end time must be after the start time.`);
                 setIsSaving(false);
                 return;
             }
@@ -151,16 +151,16 @@ const DoctorSchedulePage: React.FC = () => {
                                 <div>
                                     <label className="block text-sm font-medium text-gray-500 mb-1">Start Time</label>
                                     <TimeSelect 
-                                        value={schedule[day]?.startTime || '09:00'} 
-                                        onChange={e => handleTimeChange(day, 'startTime', e.target.value)} 
+                                        value={schedule[day]?.start_time || '09:00'} 
+                                        onChange={e => handleTimeChange(day, 'start_time', e.target.value)} 
                                         disabled={!schedule[day]?.isActive}
                                     />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-500 mb-1">End Time</label>
                                      <TimeSelect 
-                                        value={schedule[day]?.endTime || '17:00'} 
-                                        onChange={e => handleTimeChange(day, 'endTime', e.target.value)} 
+                                        value={schedule[day]?.end_time || '17:00'} 
+                                        onChange={e => handleTimeChange(day, 'end_time', e.target.value)} 
                                         disabled={!schedule[day]?.isActive}
                                     />
                                 </div>

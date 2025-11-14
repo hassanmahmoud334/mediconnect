@@ -4,9 +4,9 @@ export interface Specialty {
 }
 
 export interface Availability {
-  dayOfWeek: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
-  startTime: string; // e.g., '09:00:00'
-  endTime: string;   // e.g., '17:00:00'
+  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+  start_time: string; // e.g., '09:00:00'
+  end_time: string;   // e.g., '17:00:00'
 }
 
 export interface Review {

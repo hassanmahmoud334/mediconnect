@@ -7,6 +7,7 @@ class SpecialtySerializer(serializers.ModelSerializer):
         fields = ['id','name']
 
 class AvailabilitySerializer(serializers.ModelSerializer):
+    doctor = serializers.PrimaryKeyRelatedField(read_only=True)
     class Meta: 
         model = Availability
         fields = ['id','doctor','day','start_time','end_time']

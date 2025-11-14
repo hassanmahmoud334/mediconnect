@@ -83,7 +83,7 @@ export const doctorService = {
   // ✅ Update logged-in doctor availability
   updateMyAvailability: async (payload: Availability[]): Promise<Availability[]> => {
     try {
-      const response = await api.put('/profiles/me/availability/', payload);
+      const response = await api.post('/profiles/availability/', payload);
       return response.data;
     } catch (error: any) {
       console.error('Failed to update availability:', error);

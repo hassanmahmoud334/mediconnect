@@ -1,4 +1,5 @@
-from rest_framework import generics, permissions
+from rest_framework import generics, permissions, status
+from rest_framework.response import Response
 from .models import DoctorProfile, Availability, Specialty
 from .serializers import DoctorProfileSerializer, AvailabilitySerializer, SpecialtySerializer
 from rest_framework.permissions import IsAuthenticated
@@ -23,17 +24,23 @@ class DoctorDetailView(generics.RetrieveAPIView):
 class AvailabilityListCreateView(generics.ListCreateAPIView):
     serializer_class = AvailabilitySerializer
     permission_classes = [IsAuthenticated]
+
     def get_queryset(self):
         doctor = self.request.query_params.get('doctor')
         if doctor:
             return Availability.objects.filter(doctor_id=doctor)
-        return Availability.objects.all()
+        return Availability.objects.filter(doctor=self.request.user.doctor_profile)
+
     def perform_create(self, serializer):
-        # only doctor owner can create availability
-        doctor = serializer.validated_data['doctor']
-        if self.request.user != doctor.user:
-            raise PermissionError('Only the doctor can create availability for themselves.')
-        serializer.save()
+        serializer.save(doctor=self.request.user.doctor_profile)
+
+    def create(self, request, *args, **kwargs):
+        is_many = isinstance(request.data, list)
+        serializer = self.get_serializer(data=request.data, many=is_many)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
 
 class SpecialtyListCreate(generics.ListCreateAPIView):
     queryset = Specialty.objects.all()

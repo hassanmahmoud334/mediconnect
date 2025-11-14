@@ -6,23 +6,23 @@ export const generateTimeSlots = (
     availability: Availability[], 
     selectedDate: Date
 ): string[] => {
-    const dayOfWeek = weekDays[selectedDate.getDay()];
-    const dailySchedule = availability.find(a => a.dayOfWeek === dayOfWeek);
+    const day = weekDays[selectedDate.getDay()];
+    const dailySchedule = availability.find(a => a.day === day);
 
     if (!dailySchedule) {
         return [];
     }
 
     const slots: string[] = [];
-    const { startTime, endTime } = dailySchedule;
+    const { start_time, end_time } = dailySchedule;
     const slotDuration = 60; // in minutes
 
     const startDate = new Date(selectedDate);
-    const [startHour, startMinute] = startTime.split(':').map(Number);
+    const [startHour, startMinute] = start_time.split(':').map(Number);
     startDate.setHours(startHour, startMinute, 0, 0);
 
     const endDate = new Date(selectedDate);
-    const [endHour, endMinute] = endTime.split(':').map(Number);
+    const [endHour, endMinute] = end_time.split(':').map(Number);
     endDate.setHours(endHour, endMinute, 0, 0);
 
     let currentTime = new Date(startDate);
