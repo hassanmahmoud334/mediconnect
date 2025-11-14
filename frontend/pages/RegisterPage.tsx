@@ -4,8 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import { UserRole } from '../types';
 
 const RegisterPage: React.FC = () => {
-    const [firstName, setFirstName] = useState('');
-    const [lastName, setLastName] = useState('');
+    const [first_name, setfirst_name] = useState('');
+    const [username, setusername] = useState('');
+    const [last_name, setlast_name] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [role, setRole] = useState<UserRole>(UserRole.PATIENT);
@@ -25,7 +26,7 @@ const RegisterPage: React.FC = () => {
         }
 
         try {
-            await register({ firstName, lastName, email, password, role });
+            await register({ username, first_name, last_name, email, password, role });
             // Navigation is now handled inside the register function in AuthContext
         } catch (err: any) {
             setError(err.message || 'Failed to create account. Please try again.');
@@ -51,11 +52,12 @@ const RegisterPage: React.FC = () => {
                 <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
                     <div className="rounded-md shadow-sm space-y-4">
                         <div className="grid grid-cols-2 gap-4">
-                            <input name="firstName" type="text" required value={firstName} onChange={(e) => setFirstName(e.target.value)} className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" placeholder="First Name" />
-                            <input name="lastName" type="text" required value={lastName} onChange={(e) => setLastName(e.target.value)} className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" placeholder="Last Name" />
+                            <input name="first_name" type="text" required value={first_name} onChange={(e) => setfirst_name(e.target.value)} className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" placeholder="First Name" />
+                            <input name="last_name" type="text" required value={last_name} onChange={(e) => setlast_name(e.target.value)} className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" placeholder="Last Name" />
                         </div>
+                         <input name="username" type="text" required value={username} onChange={(e) => setusername(e.target.value)} className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" placeholder="User Name" />
                          <input id="email-address" name="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm" placeholder="Email address" />
-                         
+                        
                          <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">I am a:</label>
                             <div className="flex items-center space-x-6 p-2 rounded-md bg-gray-50 border border-gray-200">

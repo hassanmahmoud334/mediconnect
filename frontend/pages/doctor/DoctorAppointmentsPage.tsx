@@ -41,7 +41,7 @@ const AppointmentRow: React.FC<{ appointment: Appointment, isUpcoming: boolean }
     
     return (
         <tr className="border-b border-gray-200 hover:bg-gray-50">
-            <td className="py-3 px-4 font-medium text-gray-800">{appointment.patient.firstName} {appointment.patient.lastName}</td>
+            <td className="py-3 px-4 font-medium text-gray-800">{appointment.patient.first_name} {appointment.patient.last_name}</td>
             <td className="py-3 px-4 text-gray-600">{dateTime.toLocaleDateString()}</td>
             <td className="py-3 px-4 text-gray-600">{dateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
             <td className="py-3 px-4">

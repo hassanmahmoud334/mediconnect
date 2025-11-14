@@ -45,7 +45,7 @@ const DoctorLayout: React.FC = () => {
                     </button>
                     <div className="flex-1"></div>
                     <div className="flex items-center space-x-4">
-                        <span className="text-gray-700">Welcome, {currentUser?.firstName}</span>
+                        <span className="text-gray-700">Welcome, {currentUser?.first_name}</span>
                         <button onClick={logout} className="text-sm text-gray-600 hover:text-primary font-medium">Log Out</button>
                     </div>
                 </header>

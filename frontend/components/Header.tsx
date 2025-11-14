@@ -63,7 +63,7 @@ const Header: React.FC = () => {
           <div className="hidden md:flex items-center space-x-2">
             {isAuthenticated && currentUser ? (
               <>
-                <span className="text-gray-700 text-sm">Welcome, {currentUser.firstName}!</span>
+                <span className="text-gray-700 text-sm">Welcome, {currentUser.first_name}!</span>
                 <button onClick={logout} className="text-gray-600 hover:text-primary-dark font-medium px-4 py-2 rounded-md text-sm">Log Out</button>
               </>
             ) : (
@@ -112,7 +112,7 @@ const Header: React.FC = () => {
               {isAuthenticated && currentUser ? (
                 <>
                   <div className="px-3 py-2">
-                    <p className="text-base font-medium text-gray-800">{currentUser.firstName} {currentUser.lastName}</p>
+                    <p className="text-base font-medium text-gray-800">{currentUser.first_name} {currentUser.last_name}</p>
                     <p className="text-sm font-medium text-gray-500">{currentUser.email}</p>
                   </div>
                   <button onClick={() => { logout(); setIsMenuOpen(false); }} className="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">Log Out</button>

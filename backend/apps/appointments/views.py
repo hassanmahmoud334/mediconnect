@@ -1,4 +1,4 @@
-from rest_framework import generics, permissions, status
+from rest_framework import generics, status
 from .models import Appointment
 from .serializers import AppointmentSerializer
 from .services import validate_appointment

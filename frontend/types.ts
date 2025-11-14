@@ -46,8 +46,8 @@ export enum UserRole {
 export interface User {
   id: number;
   email: string;
-  firstName: string;
-  lastName: string;
+  first_name: string;
+  last_name: string;
   role: UserRole;
   // Fix: Add optional doctorProfile to align with backend response structure for doctors.
   doctorProfile?: DoctorProfile;
@@ -85,8 +85,9 @@ export interface UpdateDoctorProfilePayload {
 
 // Type for the registration payload
 export interface RegisterPayload {
-  firstName: string;
-  lastName: string;
+  username: string;
+  first_name: string;
+  last_name: string;
   email: string;
   password: string;
   role: UserRole;

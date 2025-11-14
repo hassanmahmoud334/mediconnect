@@ -2,7 +2,6 @@ import api from "./api";
 
 export const authService = {
   login: async (username: string, password: string) => {
-    // Send username instead of email
     const { data } = await api.post("/auth/token/", { username, password });
     const access = data.access;
     const refresh = data.refresh;

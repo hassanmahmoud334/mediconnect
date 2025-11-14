@@ -31,7 +31,7 @@ const AppointmentCard: React.FC<{ appointment: Appointment; onCancel: (id: numbe
             </div>
             <div className="flex-grow">
                 <p className="text-sm font-semibold text-primary">{appointment.doctor.doctorProfile?.specialty?.name || 'General'}</p>
-                <h3 className="text-xl font-bold text-gray-900">Dr. {appointment.doctor.firstName} {appointment.doctor.lastName}</h3>
+                <h3 className="text-xl font-bold text-gray-900">Dr. {appointment.doctor.first_name} {appointment.doctor.last_name}</h3>
                 <p className="text-gray-600 mt-1">
                     {dateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </p>
